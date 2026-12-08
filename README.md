@@ -1,18 +1,10 @@
 # SKETCH: Semantic Key-Point Conditioning for Long-Horizon Vessel Trajectory Prediction
 
 <div>
-    <a href="https://proceedings.mlr.press/v306/gan26b.html">
-        <img src="https://img.shields.io/badge/Conference-ICML%202026-orange.svg">
-    </a>
-    <a href="https://arxiv.org/abs/2601.18537">
-        <img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg">
-    </a>
-    <a href="https://github.com/LinyongGAN/SKETCH">
-        <img src="https://img.shields.io/badge/GitHub-Repo-blue?logo=github">
-    </a>
-    <a href="LICENSE">
-        <img src="https://img.shields.io/badge/License-MIT-red">
-    </a>
+    <a href="https://proceedings.mlr.press/v306/gan26b.html"><img src="https://img.shields.io/badge/Conference-ICML%202026-orange.svg"></a>
+    <a href="https://arxiv.org/abs/2601.18537"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg"></a>
+    <a href="https://github.com/LinyongGAN/SKETCH"><img src="https://img.shields.io/badge/GitHub-Repo-blue?logo=github"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-red"></a>
 </div>
 <br>
 

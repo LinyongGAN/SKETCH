@@ -1,10 +1,11 @@
 # SKETCH: Semantic Key-Point Conditioning for Long-Horizon Vessel Trajectory Prediction
 
 <div>
-    <a href="https://arxiv.org/abs/2601.18537"><img src="https://img.shields.io/badge/arXiv-Paper-green.svg"></a>
-    <a href="https://github.com/LinyongGAN/SKETCH"><img src="https://img.shields.io/badge/github-repo-blue?logo=github"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-red"></a>
-    </div>
+    <a href="https://proceedings.mlr.press/v306/gan26b.html"><img src="https://img.shields.io/badge/Conference-ICML%202026-orange.svg"></a>
+    <a href="https://arxiv.org/abs/2601.18537"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg"></a>
+    <a href="https://github.com/LinyongGAN/SKETCH"><img src="https://img.shields.io/badge/GitHub-Repo-blue?logo=github"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-red"></a>
+</div>
 <br>
 
 It is the official repo for the paper: _SKETCH: Semantic Key-Point Conditioning for Long-Horizon Vessel Trajectory Prediction_ accepted by **ICML 2026** in Seoul, South Korea. 

@@ -15,7 +15,6 @@ from pathlib import Path
 import random
 from sklearn.model_selection import train_test_split
 from utils.earth_computation import deg_to_rad, rad_to_deg, deg_to_vec
-import faiss
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 

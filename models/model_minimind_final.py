@@ -2,7 +2,6 @@ from torch import nn
 import torch
 import torch.nn.functional as F
 import math
-import faiss
 import numpy as np
 from tqdm import tqdm
 from utils.earth_computation import UnitConversion

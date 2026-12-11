@@ -31,7 +31,7 @@ Run the bash code below:
 ```bash
 conda create -n SKETCH python=3.9
 conda activate SKETCH
-pip install -r requirement.txt
+pip install -r requirements.txt
 ```
 
 ### Evaluation

@@ -1,3 +1,4 @@
+import argparse
 import torch
 from tqdm import tqdm
 import os
@@ -225,8 +226,13 @@ def evaluate(data_path, model_sft_path, model_train_path, faiss_index_path, seq_
     
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description="Derive visualization results on a private dataset.")
+    parser.add_argument("--data-path", type=str, required=True,
+                        help="Path to the inference dataset CSV.")
+    args = parser.parse_args()
+
     evaluate(
-            "/path/to/dataset_final.csv", # [TODO] specify the dataset path
+            args.data_path,
              "./weights_pretrain/830_statedict_0.16575811230219328.pth",
              "./weights_sft_new/476_statedict_0.004620137336290959.pth",
              "./enrolled_trajectory.npy",

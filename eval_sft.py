@@ -1,3 +1,4 @@
+import argparse
 import os
 import sys
 import torch
@@ -48,7 +49,12 @@ def get_target_ids(hidden_norm, enrolled_hidden_norm, enrolled_labels, top_k=5):
     return result
 
 if __name__ == "__main__":
-    test_data_path = "/path/to/dataset.csv" # [TODO]
+    parser = argparse.ArgumentParser(description="Evaluate the accuracy of the stage II model.")
+    parser.add_argument("--data-path", type=str, required=True,
+                        help="Path to the test dataset CSV.")
+    args = parser.parse_args()
+
+    test_data_path = args.data_path
     enrolled_data_path = "./enrolled_trajectory.npy"
     pretrain_path = "./weights_pretrain/830_statedict_0.16575811230219328.pth"
     sft_path = "./weights_sft_new/476_statedict_0.004620137336290959.pth"

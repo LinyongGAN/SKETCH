@@ -24,7 +24,7 @@ We recast long-horizon vessel trajectory prediction as a hierarchical forecastin
 4.  Experiments on large-scale AIS datasets show state-of-the-art performance, particularly in long-horizon prediction.
 
 ## 🚀 Quick Start
-Please replace the code with the tag `[TODO]`. We have contained the public dataset and checkpoints in the repo, but the private dataset will not be revealed.
+In the scripts (`train.py`, `sft.py`, `eval_sft.py`, `evaluate_final_dataloader.py`, `inference_final.py`), dataset paths are no longer hard-coded placeholders: the former `[TODO]` items have been converted into command-line arguments (built with `argparse`), so you can pass the values at run time instead of editing the source code. See [Command-line Arguments](#-command-line-arguments) for the full list. We have contained the public dataset and checkpoints in the repo, but the private dataset will not be revealed.
 
 ## 📦 Installation
 Run the bash code below:
@@ -38,18 +38,18 @@ pip install -r requirement.txt
 |Instruction|function|
 |--|--|
 |`python evaluate_final_dataloader_public.py`|Evaluate on a public dataset|
-|`python evaluate_final_dataloader.py`|evaluate on private (or other dataset)|
-|`python eval_sft.py`|Evaluate the accuracy on stage II|
+|`python evaluate_final_dataloader.py --data-path /path/to/dataset_final.csv`|evaluate on private (or other dataset)|
+|`python eval_sft.py --data-path /path/to/dataset.csv`|Evaluate the accuracy on stage II|
 ### Inference
 |Instruction|function|
 |--|--|
 |`python inference_final_public.py`|Derive the visualization results for the public dataset. PNG and HTML are provided. You can specify the number of figures you want to sample|
-|`python inference_final.py`|Derive the visualization results from the private (or other) dataset. |
+|`python inference_final.py --data-path /path/to/dataset_final.csv`|Derive the visualization results from the private (or other) dataset. |
 ### Training/Fine-tuning
 |Instruction|function|
 |--|--|
-|`python train.py`|Train the stage I|
-|`python sft.py`|SFT the stage II|
+|`python train.py --data-path /path/to/dataset_final.csv`|Train the stage I|
+|`python sft.py --data-path /path/to/dataset_final.csv`|SFT the stage II|
 ### Data Preprocessing
 Running this section is not necessary. We provided sufficient files for evaluation and inference. 
 
@@ -58,6 +58,23 @@ In the 'data_preprocessing' folder, we provided two sample scripts for data prep
 We also provided the code for database preparation for stage II. We have provided a sample database file for evaluation and inference. You can specify or enlarge it by yourself. 
 
 For both tools, please replace the path in the code with the `[TODO]` tag to process the data. 
+
+## 🎛️ Command-line Arguments
+The former `[TODO]` placeholders in the scripts below are now `argparse` options. Run any script with `-h` to see its help message.
+
+|Script|Argument|Type|Default|Description|
+|--|--|--|--|--|
+|`train.py`|`--data-path`|str|required|Path to the training dataset CSV|
+|`sft.py`|`--data-path`|str|required|Path to the training dataset CSV|
+|`eval_sft.py`|`--data-path`|str|required|Path to the test dataset CSV|
+|`evaluate_final_dataloader.py`|`--data-path`|str|required|Path to the evaluation dataset CSV|
+|`inference_final.py`|`--data-path`|str|required|Path to the inference dataset CSV|
+
+Example:
+```bash
+python train.py --data-path /data/dataset_final.csv
+python eval_sft.py --data-path /data/dataset.csv
+```
 
 ## 📊 Dataset Requirement
 The training dataset should be a CSV file with columns: mmsi (to differentiate vessels only), lat, lon, sog, cog, next_lat, next_lon.

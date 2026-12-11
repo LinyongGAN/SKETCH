@@ -1,3 +1,4 @@
+import argparse
 import torch
 from tqdm import tqdm
 import os
@@ -118,8 +119,13 @@ def train(data_path, prev_path, learning_rate, batch_size, epoch_nums, weights_p
     
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description="Stage I pre-training.")
+    parser.add_argument("--data-path", type=str, required=True,
+                        help="Path to the training dataset CSV.")
+    args = parser.parse_args()
+
     train(
-        "/path/to/dataset_final.csv", #[TODO] specify the dataset path 
+        args.data_path,
          None,
          7e-5,
          256, 1000, './weight_pretrain')

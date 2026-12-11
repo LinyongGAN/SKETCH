@@ -1,3 +1,4 @@
+import argparse
 import torch
 from tqdm import tqdm
 import os
@@ -171,13 +172,18 @@ def train(data_path, prev_path, pretrain_path, learning_rate, batch_size, epoch_
 
 if __name__ == '__main__':
     
+    parser = argparse.ArgumentParser(description="Stage II supervised fine-tuning.")
+    parser.add_argument("--data-path", type=str, required=True,
+                        help="Path to the training dataset CSV.")
+    args = parser.parse_args()
+    
     setup_signal_handlers()
     
     clear_cuda_memory()
     
     try:
         train(
-            "/path/to/dataset_final.csv", # [TODO] specify the dataset path 
+            args.data_path,
              None,
              "./weights_pretrain/830_statedict_0.16575811230219328.pth",
              1e-5,
